@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harmony Beats Studio</title>
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=DM+Serif+Display&display=swap">
+
+  <style>
+    :root{
+      --bg1:#0b0f1a;
+      --bg2:#121a2f;
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.12);
+      --text:#ffffff;
+      --muted: rgba(255,255,255,0.75);
+      --accent:#7c5cff;
+      --accent2:#00d4ff;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    body{
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+      color: var(--text);
+      font-family: "Montserrat", sans-serif;
+      overflow-x:hidden;
+    }
+
+    /* top nav */
+    nav{
+      position: sticky;
+      top:0;
+      z-index:10;
+      background: rgba(11,15,26,0.65);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 14px 18px;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-family: "DM Serif Display", serif;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .navlinks{
+      display:flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .navlinks a{
+      color: rgba(255,255,255,0.85);
+      text-decoration:none;
+      font-weight:600;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: 0.25s;
+    }
+    .navlinks a:hover{
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* hero */
+    .hero{
+      padding: 60px 16px 40px;
+      text-align:center;
+      max-width: 1100px;
+      margin: 0 auto;
+      animation: fadeDown 1s ease;
+    }
+
+    @keyframes fadeDown{
+      from{ opacity:0; transform: translateY(-25px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    .hero h1{
+      font-family: "DM Serif Display", serif;
+      font-size: 54px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span{
+      background: linear-gradient(to right, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p{
+      max-width: 750px;
+      margin: 0 auto;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .hero-buttons{
+      margin-top: 20px;
+      display:flex;
+      justify-content:center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn{
+      padding: 12px 16px;
+      border-radius: 999px;
+      cursor:pointer;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05);
+      color: white;
+      font-weight: 700;
+      transition: 0.25s;
+      text-decoration:none;
+      display:inline-block;
+    }
+
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,0.35); }
+
+    .btn.primary{
+      border:none;
+      background: linear-gradient(to right, var(--accent), var(--accent2));
+      color: #0b0f1a;
+    }
+
+    /* sections */
+    section{
+      width: 95%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 26px 0;
+    }
+
+    .title{
+      font-size: 26px;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+    .subtitle{
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    /* services */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      transition: 0.25s;
+      min-height: 150px;
+    }
+    .card:hover{
+      transform: translateY(-6px);
+      border-color: rgba(124,92,255,0.45);
+      box-shadow: 0 0 24px rgba(124,92,255,0.15);
+    }
+
+    .icon{
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .card h3{
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .card p{
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* portfolio */
+    .portfolio{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .project{
+      border-radius: 20px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      transition: 0.25s;
+    }
+
+    .project:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      border-color: rgba(0,212,255,0.35);
+    }
+
+    .project img{
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display:block;
+    }
+
+    .project .info{
+      padding: 14px;
+    }
+
+    .project .info h4{
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .project .info p{
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* about + contact */
+    .two{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+    }
+
+    .contact-box{
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .contact-box .line{
+      display:flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.15);
+      font-size: 14px;
+    }
+    .contact-box .line:last-child{ border-bottom: none; }
+
+    .contact-box b{
+      color: rgba(255,255,255,0.95);
+    }
+
+    footer{
+      text-align:center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 20px;
+    }
+
+    /* responsive */
+    @media(max-width: 1000px){
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+      .portfolio{ grid-template-columns: repeat(2, 1fr); }
+      .two{ grid-template-columns: 1fr; }
+      .hero h1{ font-size: 42px; }
+    }
+    @media(max-width: 520px){
+      .portfolio{ grid-template-columns: 1fr; }
+      .hero h1{ font-size: 36px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Harmony Beats Studio 🎙️</div>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#portfolio">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Music For Your <span>Special Events</span></h1>
+    <p>
+      We provide professional sound systems, live music setup, recording & DJ services for
+      <b>Marriages</b>, <b>Birthdays</b>, <b>Church Meetings</b>, and all celebrations.
+      Clean sound + perfect ambience = unforgettable event.
+    </p>
+
+    <div class="hero-buttons">
+      <a class="btn primary" href="#contact">Book an Event</a>
+      <a class="btn" href="#portfolio">View Projects</a>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="title">Services 🎶</div>
+    <div class="subtitle">
+      We handle everything — stage audio, microphones, mixers, speakers, recordings and event support.
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon">💍</div>
+        <h3>Marriage Events</h3>
+        <p>Wedding entry music, stage setup, speeches & reception DJ.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎂</div>
+        <h3>Birthday Parties</h3>
+        <p>Fun music, mic announcements, games, party setup and DJ.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">⛪</div>
+        <h3>Church Meetings</h3>
+        <p>Crystal clear mic setup, worship sound, choir and recordings.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎧</div>
+        <h3>Recording Studio</h3>
+        <p>Voice recording, mixing, mastering & background score.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="title">Big Projects (Portfolio) ⭐</div>
+    <div class="subtitle">
+      Here are some of our best stage setups & event works. (You can replace these images with your real project photos.)
+    </div>
+
+    <div class="portfolio">
+      <div class="project">
+        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=80" alt="Studio">
+        <div class="info">
+          <h4>Studio Recording Setup</h4>
+          <p>Professional recording space with clean mixing support.</p>
+        </div>
+      </div>
+
+      <div class="project">
+        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80" alt="Event">
+        <div class="info">
+          <h4>Wedding Stage Sound</h4>
+          <p>Full stage speakers, mic setup, mixer control & DJ.</p>
+        </div>
+      </div>
+
+      <div class="project">
+        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=80" alt="Concert">
+        <div class="info">
+          <h4>Live Event Setup</h4>
+          <p>Full event sound management with a premium audio experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + CONTACT -->
+  <section id="about">
+    <div class="title">About Me 🎤</div>
+    <div class="subtitle">
+      Share your skills and experience here — people will trust you more if they know who you are.
+    </div>
+
+    <div class="two">
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Hi, I’m <span style="color:#00d4ff;">(Your Name)</span> 👋</h3>
+        <p style="color:rgba(255,255,255,0.78); line-height:1.8;">
+          I run <b>Harmony Beats Studio</b> and have experience in handling music setups and
+          sound systems for events like <b>marriages, birthdays, church meetings</b>, and more.
+          <br><br>
+          My goal is to deliver <b>high-quality sound</b>, clean mic clarity and a smooth event experience.
+        </p>
+      </div>
+
+      <div class="contact-box" id="contact">
+        <div class="title" style="font-size:22px;">Contact & Booking 📞</div>
+        <div class="subtitle" style="margin-bottom:10px;">Reach out to book your next event.</div>
+
+        <div class="line"><span><b>Phone</b></span><span>+91 XXXXXXXXXX</span></div>
+        <div class="line"><span><b>WhatsApp</b></span><span>+91 XXXXXXXXXX</span></div>
+        <div class="line"><span><b>Email</b></span><span>yourmail@gmail.com</span></div>
+        <div class="line"><span><b>Location</b></span><span>Your City</span></div>
+        <div class="line"><span><b>Available</b></span><span>Mon–Sun • 9AM–9PM</span></div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn primary" href="tel:+91XXXXXXXXXX">Call Now</a>
+          <a class="btn" href="https://wa.me/91XXXXXXXXXX" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Harmony Beats Studio • Designed for Events & Music Production 🎶
+  </footer>
+
+</body>
+</html>
